@@ -1,0 +1,245 @@
+{% extends "base.html" %}
+
+{% block title %}{{ event_data.get('brideName', event_data.get('personName', 'Event')) }} - Invitation{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Invitation Display -->
+            <div class="invitation-card shadow-lg mb-4">
+                {% include 'templates/preview.html' %}
+            </div>
+            
+            <!-- RSVP Section -->
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="fas fa-reply me-2"></i>RSVP</h4>
+                </div>
+                <div class="card-body">
+                    <form id="rsvpForm">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="guestName" class="form-label">Your Name *</label>
+                                <input type="text" class="form-control" id="guestName" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="guestEmail" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="guestEmail">
+                            </div>
+                        </div>
+                        
+                        <div class="row g-3 mt-2">
+                            <div class="col-md-6">
+                                <label for="guestPhone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="guestPhone">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="guestCount" class="form-label">Number of Guests</label>
+                                <select class="form-select" id="guestCount">
+                                    <option value="1">1 Guest</option>
+                                    <option value="2">2 Guests</option>
+                                    <option value="3">3 Guests</option>
+                                    <option value="4">4 Guests</option>
+                                    <option value="5">5+ Guests</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <label class="form-label">Will you attend? *</label>
+                            <div class="d-flex gap-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="response" id="responseYes" value="yes" required>
+                                    <label class="form-check-label text-success" for="responseYes">
+                                        <i class="fas fa-check me-1"></i>Yes, I'll be there!
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="response" id="responseNo" value="no" required>
+                                    <label class="form-check-label text-danger" for="responseNo">
+                                        <i class="fas fa-times me-1"></i>Sorry, can't make it
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="response" id="responseMaybe" value="maybe" required>
+                                    <label class="form-check-label text-warning" for="responseMaybe">
+                                        <i class="fas fa-question me-1"></i>Maybe
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <label for="message" class="form-label">Message (Optional)</label>
+                            <textarea class="form-control" id="message" rows="3" placeholder="Leave a message for the host..."></textarea>
+                        </div>
+                        
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-paper-plane me-2"></i>Submit RSVP
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Share Section -->
+            <div class="card shadow mt-4">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="fas fa-share-alt me-2"></i>Share This Invitation</h5>
+                </div>
+                <div class="card-body text-center">
+                    <p class="text-muted mb-3">Share this invitation with others</p>
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control" id="shareUrl" value="{{ request.url }}" readonly>
+                        <button class="btn btn-outline-primary" type="button" onclick="copyToClipboard()">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="d-flex justify-content-center gap-2 flex-wrap">
+                        <a href="https://wa.me/?text={{ request.url | urlencode }}" target="_blank" class="btn btn-success btn-sm">
+                            <i class="fab fa-whatsapp me-1"></i>WhatsApp
+                        </a>
+                        <a href="mailto:?subject=You're Invited!&body={{ request.url }}" class="btn btn-primary btn-sm">
+                            <i class="fas fa-envelope me-1"></i>Email
+                        </a>
+                        <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.url | urlencode }}" target="_blank" class="btn btn-primary btn-sm">
+                            <i class="fab fa-facebook me-1"></i>Facebook
+                        </a>
+                        <a href="https://twitter.com/intent/tweet?url={{ request.url | urlencode }}&text=You're invited!" target="_blank" class="btn btn-info btn-sm">
+                            <i class="fab fa-twitter me-1"></i>Twitter
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- View Counter -->
+            <div class="text-center mt-3">
+                <small class="text-muted">
+                    <i class="fas fa-eye me-1"></i>This invitation has been viewed {{ invitation.view_count }} times
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Success Modal -->
+<div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title">
+                    <i class="fas fa-check-circle me-2"></i>RSVP Submitted!
+                </h5>
+            </div>
+            <div class="modal-body text-center">
+                <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                <h4>Thank you for your response!</h4>
+                <p class="text-muted">Your RSVP has been submitted successfully. The host will be notified of your response.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-success" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = {
+        guest_name: document.getElementById('guestName').value,
+        guest_email: document.getElementById('guestEmail').value,
+        guest_phone: document.getElementById('guestPhone').value,
+        guest_count: document.getElementById('guestCount').value,
+        response: document.querySelector('input[name="response"]:checked').value,
+        message: document.getElementById('message').value
+    };
+    
+    const submitBtn = e.target.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Submitting...';
+    submitBtn.disabled = true;
+    
+    fetch(`/rsvp/{{ invitation.share_url }}`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(formData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            const modal = new bootstrap.Modal(document.getElementById('successModal'));
+            modal.show();
+            document.getElementById('rsvpForm').reset();
+        } else {
+            alert('Error: ' + data.message);
+        }
+    })
+    .catch(error => {
+        alert('An error occurred. Please try again.');
+    })
+    .finally(() => {
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+    });
+});
+
+function copyToClipboard() {
+    const shareUrl = document.getElementById('shareUrl');
+    shareUrl.select();
+    shareUrl.setSelectionRange(0, 99999);
+    
+    try {
+        document.execCommand('copy');
+        const btn = event.target.closest('button');
+        const originalHtml = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check"></i>';
+        btn.classList.add('btn-success');
+        btn.classList.remove('btn-outline-primary');
+        
+        setTimeout(() => {
+            btn.innerHTML = originalHtml;
+            btn.classList.remove('btn-success');
+            btn.classList.add('btn-outline-primary');
+        }, 2000);
+    } catch (err) {
+        alert('Failed to copy URL. Please select and copy manually.');
+    }
+}
+</script>
+
+<style>
+.invitation-card {
+    border-radius: 15px;
+    overflow: hidden;
+    background: white;
+}
+
+.share-buttons .btn {
+    min-width: 100px;
+}
+
+@media (max-width: 768px) {
+    .d-flex.gap-3 {
+        flex-direction: column;
+        gap: 0.5rem !important;
+    }
+    
+    .share-buttons {
+        flex-direction: column;
+    }
+    
+    .share-buttons .btn {
+        margin-bottom: 0.5rem;
+    }
+}
+</style>
+{% endblock %}

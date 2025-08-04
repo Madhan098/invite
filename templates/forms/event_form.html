@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Create Event - EventCraftPro{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0"><i class="fas fa-calendar-plus me-2"></i>Create Your Event</h3>
+                </div>
+                <div class="card-body p-4">
+                    <form id="eventForm">
+                        <!-- Event Type Selection -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Select Event Type</label>
+                            <div class="row g-3">
+                                {% for event_type in event_types %}
+                                <div class="col-md-6 col-lg-4">
+                                    <input type="radio" class="btn-check" name="eventType" id="event_{{ event_type.name }}" value="{{ event_type.name }}" required>
+                                    <label class="btn btn-outline-primary w-100 h-100 d-flex flex-column align-items-center p-3" for="event_{{ event_type.name }}">
+                                        <i class="{{ event_type.icon }} fa-2x mb-2" style="color: {{ event_type.color }}"></i>
+                                        <span class="fw-bold">{{ event_type.display_name }}</span>
+                                        <small class="text-muted text-center">{{ event_type.description }}</small>
+                                    </label>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        
+                        <!-- Dynamic Form Fields -->
+                        <div id="dynamicFields"></div>
+                        
+                        <!-- Common Fields -->
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="eventDate" class="form-label">Event Date</label>
+                                <input type="date" class="form-control" id="eventDate" name="eventDate" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="eventTime" class="form-label">Event Time</label>
+                                <input type="time" class="form-control" id="eventTime" name="eventTime" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="venue" class="form-label">Venue Name</label>
+                            <input type="text" class="form-control" id="venue" name="venue" placeholder="Enter venue name" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="address" class="form-label">Address</label>
+                            <textarea class="form-control" id="address" name="address" rows="2" placeholder="Enter full address"></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Additional Details</label>
+                            <textarea class="form-control" id="description" name="description" rows="3" placeholder="Any additional information for guests..."></textarea>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-arrow-right me-2"></i>Continue to Template Selection
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/event-form.js') }}"></script>
+{% endblock %}

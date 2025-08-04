@@ -1,0 +1,210 @@
+<div class="invitation-preview">
+    <div class="preview-container bg-white border rounded p-4" style="max-width: 600px; margin: 0 auto;">
+        {% if template.style == 'elegant' %}
+            <!-- Elegant Template -->
+            <div class="text-center elegant-invitation">
+                <div class="border-elegant p-4">
+                    {% if event_data.eventType == 'wedding' %}
+                        <h1 class="elegant-title mb-3">{{ event_data.brideName }} & {{ event_data.groomName }}</h1>
+                        <p class="elegant-subtitle">request the pleasure of your company</p>
+                        <p class="elegant-subtitle">at their wedding celebration</p>
+                    {% elif event_data.eventType == 'birthday' %}
+                        <h1 class="elegant-title mb-3">{{ event_data.personName }}</h1>
+                        <p class="elegant-subtitle">invites you to celebrate</p>
+                        <p class="elegant-subtitle">a special birthday</p>
+                    {% elif event_data.eventType == 'anniversary' %}
+                        <h1 class="elegant-title mb-3">{{ event_data.coupleName }}</h1>
+                        <p class="elegant-subtitle">celebrate {{ event_data.yearsMarried }} years</p>
+                        <p class="elegant-subtitle">of love and togetherness</p>
+                    {% endif %}
+                    
+                    <div class="my-4">
+                        <div class="elegant-divider"></div>
+                    </div>
+                    
+                    <div class="event-details">
+                        <p class="mb-2"><strong>Date:</strong> {{ event_data.eventDate }}</p>
+                        <p class="mb-2"><strong>Time:</strong> {{ event_data.eventTime }}</p>
+                        <p class="mb-2"><strong>Venue:</strong> {{ event_data.venue }}</p>
+                        {% if event_data.address %}
+                        <p class="mb-2"><strong>Address:</strong> {{ event_data.address }}</p>
+                        {% endif %}
+                    </div>
+                    
+                    {% if event_data.description %}
+                    <div class="my-4">
+                        <p class="event-description">{{ event_data.description }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+        {% elif template.style == 'fun' %}
+            <!-- Fun Template -->
+            <div class="text-center fun-invitation">
+                <div class="fun-border p-4">
+                    {% if event_data.eventType == 'birthday' %}
+                        <h1 class="fun-title mb-3">🎉 {{ event_data.personName }}'s Birthday! 🎉</h1>
+                        <p class="fun-subtitle">Let's party and celebrate!</p>
+                    {% else %}
+                        <h1 class="fun-title mb-3">🎊 You're Invited! 🎊</h1>
+                        <p class="fun-subtitle">Join us for a wonderful celebration</p>
+                    {% endif %}
+                    
+                    <div class="my-4 fun-details">
+                        <p class="mb-2">📅 <strong>{{ event_data.eventDate }}</strong></p>
+                        <p class="mb-2">🕐 <strong>{{ event_data.eventTime }}</strong></p>
+                        <p class="mb-2">📍 <strong>{{ event_data.venue }}</strong></p>
+                        {% if event_data.address %}
+                        <p class="mb-2">🏠 {{ event_data.address }}</p>
+                        {% endif %}
+                    </div>
+                    
+                    {% if event_data.description %}
+                    <div class="my-4 fun-description">
+                        <p>{{ event_data.description }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+        {% else %}
+            <!-- Classic Template -->
+            <div class="text-center classic-invitation">
+                <div class="classic-border p-4">
+                    {% if event_data.eventType == 'wedding' %}
+                        <h1 class="classic-title mb-3">{{ event_data.brideName }} & {{ event_data.groomName }}</h1>
+                        <p class="classic-subtitle">Together with their families</p>
+                        <p class="classic-subtitle">request the honor of your presence</p>
+                        <p class="classic-subtitle">at their wedding</p>
+                    {% elif event_data.eventType == 'birthday' %}
+                        <h1 class="classic-title mb-3">Birthday Celebration</h1>
+                        <p class="classic-subtitle">You are cordially invited to celebrate</p>
+                        <p class="classic-subtitle">{{ event_data.personName }}'s special day</p>
+                    {% else %}
+                        <h1 class="classic-title mb-3">Special Celebration</h1>
+                        <p class="classic-subtitle">You are cordially invited</p>
+                    {% endif %}
+                    
+                    <div class="my-4">
+                        <hr class="classic-divider">
+                    </div>
+                    
+                    <div class="event-details classic-details">
+                        <p class="mb-2">{{ event_data.eventDate }}</p>
+                        <p class="mb-2">{{ event_data.eventTime }}</p>
+                        <p class="mb-2">{{ event_data.venue }}</p>
+                        {% if event_data.address %}
+                        <p class="mb-2">{{ event_data.address }}</p>
+                        {% endif %}
+                    </div>
+                    
+                    {% if event_data.description %}
+                    <div class="my-4">
+                        <p class="classic-description">{{ event_data.description }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+.invitation-preview {
+    font-family: Georgia, serif;
+}
+
+/* Elegant Style */
+.elegant-invitation {
+    color: #8B4513;
+}
+
+.elegant-title {
+    font-family: 'Times New Roman', serif;
+    font-size: 2.5rem;
+    color: #C8860D;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.elegant-subtitle {
+    font-style: italic;
+    color: #8B4513;
+    margin: 0.5rem 0;
+}
+
+.border-elegant {
+    border: 3px double #C8860D;
+    background: linear-gradient(45deg, #FFF8DC, #FFFAF0);
+}
+
+.elegant-divider {
+    height: 2px;
+    background: linear-gradient(to right, transparent, #C8860D, transparent);
+    margin: 1rem 0;
+}
+
+/* Fun Style */
+.fun-invitation {
+    background: linear-gradient(45deg, #FFB6C1, #FFE4E1, #E6E6FA);
+    border-radius: 15px;
+}
+
+.fun-title {
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 2rem;
+    color: #FF1493;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.fun-subtitle {
+    font-weight: bold;
+    color: #FF69B4;
+    font-size: 1.2rem;
+}
+
+.fun-border {
+    border: 5px solid #FF69B4;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.9);
+}
+
+.fun-details {
+    background: rgba(255,182,193,0.3);
+    border-radius: 10px;
+    padding: 1rem;
+}
+
+/* Classic Style */
+.classic-invitation {
+    color: #2F4F4F;
+}
+
+.classic-title {
+    font-family: 'Times New Roman', serif;
+    font-size: 2.2rem;
+    color: #2F4F4F;
+    font-weight: bold;
+}
+
+.classic-subtitle {
+    color: #696969;
+    margin: 0.3rem 0;
+}
+
+.classic-border {
+    border: 2px solid #2F4F4F;
+    background: #FFFAF0;
+}
+
+.classic-divider {
+    border: 1px solid #2F4F4F;
+    width: 50%;
+    margin: 1rem auto;
+}
+
+.classic-details {
+    font-weight: 500;
+    line-height: 1.8;
+}
+</style>

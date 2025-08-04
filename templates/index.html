@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block title %}EventCraftPro - Create Beautiful Event Invitations{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section bg-gradient text-white py-5">
+    <div class="container">
+        <div class="row align-items-center min-vh-75">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">Create Beautiful Event Invitations</h1>
+                <p class="lead mb-4">Design stunning invitations for weddings, birthdays, anniversaries, and more. Share them with your loved ones in seconds.</p>
+                
+                {% if session.user_id %}
+                    <a href="{{ url_for('create_invitation') }}" class="btn btn-light btn-lg me-3">
+                        <i class="fas fa-plus me-2"></i>Create Invitation
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('auth') }}" class="btn btn-light btn-lg me-3">
+                        <i class="fas fa-sign-in-alt me-2"></i>Get Started
+                    </a>
+                {% endif %}
+                
+                <a href="#features" class="btn btn-outline-light btn-lg">Learn More</a>
+            </div>
+            <div class="col-lg-6">
+                <div class="text-center">
+                    <i class="fas fa-calendar-alt display-1 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="display-5 fw-bold">Why Choose EventCraftPro?</h2>
+                <p class="lead text-muted">Everything you need to create and share beautiful invitations</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card text-center p-4 h-100">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-palette fa-3x text-primary"></i>
+                    </div>
+                    <h4>Beautiful Templates</h4>
+                    <p class="text-muted">Choose from our collection of professionally designed templates for every occasion.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="feature-card text-center p-4 h-100">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-mobile-alt fa-3x text-primary"></i>
+                    </div>
+                    <h4>Mobile Friendly</h4>
+                    <p class="text-muted">Your invitations look perfect on all devices - desktop, tablet, and mobile.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="feature-card text-center p-4 h-100">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-share-alt fa-3x text-primary"></i>
+                    </div>
+                    <h4>Easy Sharing</h4>
+                    <p class="text-muted">Share your invitations via email, WhatsApp, or social media with a single link.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Event Types Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="display-5 fw-bold">Perfect for Every Occasion</h2>
+                <p class="lead text-muted">Create invitations for all your special events</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="event-type-card text-center p-4 border rounded">
+                    <i class="fas fa-heart fa-3x text-danger mb-3"></i>
+                    <h5>Weddings</h5>
+                    <p class="text-muted">Elegant wedding invitations for your special day</p>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="event-type-card text-center p-4 border rounded">
+                    <i class="fas fa-birthday-cake fa-3x text-warning mb-3"></i>
+                    <h5>Birthday Parties</h5>
+                    <p class="text-muted">Fun and colorful birthday party invitations</p>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="event-type-card text-center p-4 border rounded">
+                    <i class="fas fa-heart fa-3x text-purple mb-3"></i>
+                    <h5>Anniversaries</h5>
+                    <p class="text-muted">Celebrate your milestones together</p>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="event-type-card text-center p-4 border rounded">
+                    <i class="fas fa-baby fa-3x text-info mb-3"></i>
+                    <h5>Baby Showers</h5>
+                    <p class="text-muted">Welcome the new bundle of joy</p>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="event-type-card text-center p-4 border rounded">
+                    <i class="fas fa-graduation-cap fa-3x text-success mb-3"></i>
+                    <h5>Graduations</h5>
+                    <p class="text-muted">Celebrate academic achievements</p>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="event-type-card text-center p-4 border rounded">
+                    <i class="fas fa-chair fa-3x text-secondary mb-3"></i>
+                    <h5>Retirement</h5>
+                    <p class="text-muted">Honor years of dedicated service</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h2 class="display-5 fw-bold mb-4">Ready to Get Started?</h2>
+                <p class="lead text-muted mb-4">Create your first invitation in minutes</p>
+                
+                {% if session.user_id %}
+                    <a href="{{ url_for('create_invitation') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-plus me-2"></i>Create Your First Invitation
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('auth') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-user-plus me-2"></i>Sign Up Free
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
